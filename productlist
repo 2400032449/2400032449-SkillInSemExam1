@@ -1,0 +1,50 @@
+import React, { useState } from 'react';
+
+const ProductList = () => {
+  // Predefined array of products
+  const products = [
+    { name: 'Notebook', price: 50, category: 'Stationery' },
+    { name: 'Pen', price: 20, category: 'Stationery' },
+    { name: 'Laptop', price: 55000, category: 'Electronics' },
+    { name: 'Headphones', price: 2000, category: 'Electronics' },
+    { name: 'School Bag', price: 800, category: 'Bags' },
+    { name: 'Travel Bag', price: 1500, category: 'Bags' },
+  ];
+
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  // Filter products based on category
+  const filteredProducts =
+    selectedCategory === 'All'
+      ? products
+      : products.filter(p => p.category === selectedCategory);
+
+  return (
+    <div style={{ padding: '20px', fontFamily: 'Arial' }}>
+      <h2>Product List with Category Filter</h2>
+
+      {/* Dropdown for selecting category */}
+      <select
+        value={selectedCategory}
+        onChange={e => setSelectedCategory(e.target.value)}
+        style={{ padding: '5px', marginBottom: '15px' }}
+      >
+        <option value="All">All</option>
+        <option value="Stationery">Stationery</option>
+        <option value="Bags">Bags</option>
+        <option value="Electronics">Electronics</option>
+      </select>
+
+      {/* Render filtered product list */}
+      <ul>
+        {filteredProducts.map((product, index) => (
+          <li key={index}>
+            <strong>{product.name}</strong> - ₹{product.price} ({product.category})
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default ProductList;
